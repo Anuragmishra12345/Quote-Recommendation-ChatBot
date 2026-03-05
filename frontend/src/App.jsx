@@ -16,7 +16,7 @@ function App() {
     setLoading(true);
 
     try {
-      const res = await axios.post('http://127.0.0.1:5000/chat', { message: input });
+      const res = await axios.post('/chat', { message: input });
       setMessages(prev => [...prev, { text: res.data.reply, sender: 'bot', intent: res.data.intent }]);
     } catch (err) {
       setMessages(prev => [...prev, { text: "Connection Error: Backend unreachable.", sender: 'bot' }]);

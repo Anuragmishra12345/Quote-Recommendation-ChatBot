@@ -79,6 +79,6 @@ def chat():
         print(f"Error: {str(e)}") # Log error to console for debugging
         return jsonify({"error": "Internal Server Error"}), 500
 
-if __name__ == '__main__':
-    # Running on 0.0.0.0 makes it accessible on your local network if needed
-    app.run(host='0.0.0.0', port=5000, debug=True)
+# if __name__ == '__main__':
+#     # Running on 0.0.0.0 makes it accessible on your local network if needed
+#     app.run(host='0.0.0.0', port=5000, debug=True)
