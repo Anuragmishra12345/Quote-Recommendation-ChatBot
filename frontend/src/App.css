@@ -285,3 +285,100 @@ body {
   border: 1px solid #334155; 
   font-size: 14px; 
 }
+
+/* --- RESPONSIVENESS (Mobile & Tablet) --- */
+
+@media (max-width: 768px) {
+  /* 1. Stack the layout vertically */
+  .app-container {
+    flex-direction: column;
+    height: auto; /* Allow scrolling on body if needed */
+    overflow-y: auto;
+  }
+
+  /* 2. Sidebar becomes a top navigation bar */
+  .sidebar {
+    width: 100%;
+    height: auto;
+    padding: 15px 20px;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .brand-logo { font-size: 20px; }
+  .brand-tagline, .sidebar-footer { display: none; } /* Hide clutter on mobile */
+
+  .nav-menu {
+    margin-top: 0;
+    flex-direction: row;
+    gap: 5px;
+    flex: 0;
+  }
+
+  .nav-menu button {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  /* 3. Main content adjustments */
+  .main-content {
+    height: calc(100vh - 70px); /* Adjust height for the new top bar */
+  }
+
+  /* 4. Chat spacing for smaller screens */
+  .chat-scroll {
+    padding: 0 15px; /* Reduce side padding */
+  }
+
+  .msg-row {
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .msg-bubble {
+    font-size: 14px;
+    padding: 12px 15px;
+  }
+
+  /* 5. Input Area responsiveness */
+  .input-area {
+    padding: 10px 10px 20px 10px;
+  }
+
+  .input-box-wrapper {
+    border-radius: 12px;
+    padding: 5px 10px;
+  }
+
+  .input-box-wrapper input {
+    font-size: 14px;
+    padding: 8px;
+  }
+
+  /* 6. About Page responsiveness */
+  .about-page {
+    padding: 30px 15px 80px 15px;
+  }
+
+  .about-page h2 { font-size: 24px; }
+  .project-desc { font-size: 15px; }
+
+  .tech-stack ul {
+    grid-template-columns: 1fr; /* Stack technology list in 1 column */
+  }
+
+  .team-grid {
+    padding: 15px;
+  }
+
+  .member-card {
+    flex-direction: column;
+    gap: 5px;
+  }
+}
